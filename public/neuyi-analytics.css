@@ -1,0 +1,53 @@
+.neuyi-analytics-panel {
+  position: fixed;
+  z-index: 30;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  width: min(420px, calc(100vw - 32px));
+  padding: 18px;
+  border: 1px solid #cbd6e2;
+  border-radius: 16px;
+  background: #fff;
+  color: #102e52;
+  box-shadow: 0 8px 32px #102e5226;
+  font: 400 14px/1.5 system-ui, sans-serif;
+}
+.neuyi-analytics-panel h2 { margin: 0 0 6px; font-size: 18px; font-weight: 650; }
+.neuyi-analytics-panel p { margin: 0 0 6px; font: inherit; }
+.neuyi-analytics-panel a { color: #134f74; text-decoration: underline; }
+.neuyi-analytics-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.neuyi-analytics-actions button {
+  flex: 1 1 150px;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid #30546b;
+  border-radius: 8px;
+  background: #f5fafb;
+  color: #102e52;
+  font: 600 13px/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.neuyi-analytics-actions button:hover { background: #e3f2f3; }
+#neuyi-analytics-settings {
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+#neuyi-analytics-settings.neuyi-analytics-shortcut {
+  position: fixed;
+  z-index: 12;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  border: 1px solid #cbd6e2;
+  border-radius: 8px;
+  background: #fff;
+  color: #102e52;
+}
+.neuyi-analytics-panel :focus-visible,
+#neuyi-analytics-settings:focus-visible { outline: 3px solid #087d84; outline-offset: 3px; }

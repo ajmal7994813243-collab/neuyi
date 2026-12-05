@@ -1,0 +1,10 @@
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-iruHrzGqZDnnSo5mCctrb96Y1uduAgzskOOAF6o2pbM=' 'sha256-o0AiVvM/WMl918J37B+p0BF3QSofb6hWzwDhyGANqvA=' 'sha256-hp79Usye9UQrQVseO49Ahx6UIg18mLOvqGNM+rcmcgM=' 'sha256-SIjXU0K3wnfr2UJfQq8okU89s+jRFniIh/HpYro6igk=' 'sha256-eNFKQeWl2MWdaRy/qgT9F3GhKnvwwnP9TbXra860YAQ=' 'sha256-uhm4kyKQ7RptOwNPFcxKI7cxHTf4lmIaxHDY1splYVQ=' 'sha256-LvAeHSN5pgToI5X7zYmmo5x8sXxeQk3VseT1ftkDok4=' 'sha256-yy1WJRS8NFL3EuIqCIslzV3ZX0iIr/yyjCvlWqnQGUI=' 'sha256-+PnvZtnqoFzPrltgnjf863oteSpov/1JTcVOszmQyAY=' 'sha256-jSrLAQzYN1Z2Pzda03ZRWeyX373CE0S6MhDlWaCTN/E=' 'sha256-26or6Go8k0mCpkUi6dUypTYA54pQBEib0T5v/0BWbbk=' 'sha256-YIiYfQ0NfbY22SjVW1gINHiwIiERRtDI7cWAmJ4kfXE=' 'sha256-BlyIB6CSn5ojwzFGONTpRjKdu8DoOEpWterqf2QsSrY=' 'sha256-vavQCvvJayF4d7TS0vsFbZ+mk5CpFjVvTCyL8USVzsQ=' 'sha256-UlBitmD4TO+kKrMLnnuI0QYk/o4IyAQbHH6dEBq2JRc=' 'sha256-zdmp4R32E0Ub96TFAok/xItSrkBd8n7Qs7vEjk/GdzI=' 'sha256-YOLTGVzlkvLEB9E2kvvA0XYnlIOhTqLq0t7Tv2xQUkA=' 'sha256-MqVf8iRb6UzYTBE3INfQyu8PrqfJsyI90nB7HgsPaFs=' 'sha256-CXH6rZcYb401y/pjNm8o+O+LUa8J6LeZrPdKXwDLirg='; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com; connect-src 'self' https://commerce.neuyi.in/api/challenge-funnel https://commerce.neuyi.in/api/public-mock-activity https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'self' https://chatgpt.com; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
