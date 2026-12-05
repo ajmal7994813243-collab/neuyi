@@ -2,8 +2,10 @@
   "name": "neuyi-education-site",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "node scripts/preview-worker.mjs",
-    "build": "node scripts/build-worker.mjs"
+    "build": "node scripts/build-worker.mjs",
+    "start": "node scripts/serve-node.mjs"
   }
 }
