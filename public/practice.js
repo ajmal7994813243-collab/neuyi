@@ -72,3 +72,14 @@
   start.onclick=$('#retry').onclick=begin;
   start.hidden=false;
 })();
+
+function revealTopic(){
+  if (!/^#q[1-9][0-9]?$/.test(location.hash)) return;
+  const question=document.getElementById(location.hash.slice(1));
+  if(question && !question.closest('section').hidden) {
+    question.open=true;
+    question.scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange',revealTopic);
+revealTopic();

@@ -82,7 +82,7 @@
       : target.includes('cma-') ? 'cma-india' : target.includes('acca-') ? 'acca' : track);
     link.addEventListener('click', () => {
       if (!clickedCourse) return;
-      const action = url.origin === location.origin && /paper-[68]|group-1|part-[12]|-mock-exam/.test(url.pathname)
+      const action = url.origin === location.origin && /paper-\d+|group-[12]|part-[12]|-mock-exam/.test(url.pathname)
         ? 'practice_opened' : 'challenge_click';
       window.neuyiAnalytics?.track(action, { course: clickedCourse });
       if (url.pathname === '/signup') window.neuyiAnalytics?.track('signup_opened', {course:clickedCourse});
