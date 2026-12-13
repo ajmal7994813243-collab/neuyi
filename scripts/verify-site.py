@@ -70,6 +70,10 @@ for route, page in pages.items():
                 assert {'noopener', 'noreferrer'} <= set(attrs.get('rel', '').split()), href
             continue
         target = parts.path or route
+        if target == '/free-cma-mock-test.pdf':
+            assert 'download' in attrs and (ROOT / target[1:]).read_bytes().startswith(b'%PDF-')
+            checked_links += 1
+            continue
         if 'data-screen-preview' in attrs:
             assert any(urlsplit(img['src']).path == target for img in page.select('img')), (route, href)
             assert attrs.get('aria-label') and target.startswith('/screens/'), (route, href)

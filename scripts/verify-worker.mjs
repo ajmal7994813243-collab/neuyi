@@ -67,3 +67,19 @@ for (const [path, target] of [
 }
 assert.equal(request('/assets/neuyi-lab.webp').status,404);checks++;
 console.log('Final Commerce-only response/security checks passed: '+checks+'; moved pages redirect and verification remains available.');
+
+const handout = request('/free-cma-mock-test.pdf');
+assert.equal(handout.status,200);
+assert.equal(handout.headers.get('content-type'),'application/pdf');
+assert.deepEqual(Buffer.from(await handout.arrayBuffer()),readFileSync('public/free-cma-mock-test.pdf'));
+const cma = await request('/cma-challenge/').text();
+assert.match(cma,/<h1>Free CMA mock test<\/h1>/);
+assert.equal((cma.match(/class="quick-set"/g)||[]).length,3);
+const quickItems=[...cma.matchAll(/<fieldset data-correct="(\d)">(.*?)<\/fieldset>/gs)];
+assert.equal(quickItems.length,15);
+for (const [,i,item] of quickItems) {
+  const options=[...item.matchAll(/value="\d">([^<]+)<\/label>/g)].map(m=>m[1]);
+  assert.equal(new Set(options).size,4);
+  assert.ok(item.includes('<strong>'+options[Number(i)]+'.</strong>'));
+}
+console.log('CMA PDF, three levels, 15 questions, 60 options and solution mappings passed.');
