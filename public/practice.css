@@ -1,0 +1,44 @@
+.paper-main,.paper-section{color:#102e52}
+.paper-main [hidden]{display:none!important}
+.paper-section{padding-block:38px}
+.paper-main>.section-wrap,.paper-section.section-wrap{width:min(1120px,92%);margin-inline:auto}
+.paper-main{padding-bottom:65px;background:linear-gradient(180deg,#edf6ff,#fff 630px)}
+.paper-nav{padding:26px 0 12px;font-size:0.95rem}
+.paper-nav a,.paper-tip a{color:#1158a6;text-decoration:underline;text-underline-offset:4px}
+.paper-grid{display:grid;grid-template-columns:0.9fr 1.1fr;align-items:start;gap:6%;padding:42px 0 58px}
+.paper-cap{font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#076f65;font-size:.9rem}
+.paper-info h1{font:800 clamp(2.1rem,4.6vw,3.8rem)/1.12 Manrope,sans-serif;letter-spacing:-.045em;margin:14px 0 20px;overflow-wrap:anywhere}
+.paper-info p:not(.paper-cap){font-size:1.125rem;line-height:1.65;color:#405d76;margin:12px 0}
+.paper-main h2,.paper-section h2{font:750 clamp(1.4rem,2.5vw,2rem)/1.25 Manrope,sans-serif;letter-spacing:-.03em;margin:8px 0 12px}
+.paper-box{background:white;border:1px solid #cbddec;box-shadow:0 14px 42px #18365310;border-radius:20px;padding:clamp(18px,3vw,36px);border-top:5px solid #087a70}
+.paper-box .button,.paper-full .button{background:#1159ae;color:white;padding:12px 20px;font-weight:700;font-size:1rem;cursor:pointer;min-height:48px;border:0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center}
+.paper-box .button:hover,.paper-full .button:hover{background:#0a437e}
+.paper-intro .button,#score .button{margin:18px 0 12px}
+.paper-intro p:last-child{font-size:.94rem;color:#49657c}
+.paper-box fieldset{border:0;padding:0;margin:14px 0;min-width:0}
+.paper-box legend{padding:0;line-height:1.45;font-size:1.12rem;font-weight:700;margin:0 0 14px}
+.paper-box progress{width:100%;height:8px;accent-color:#087a70}
+.paper-box label{display:flex;align-items:center;gap:12px;cursor:pointer;border:1px solid #cedde7;margin-bottom:9px;border-radius:10px;padding:11px 14px;line-height:1.4}
+.paper-box label:has(input:checked){background:#ebf6ff;border-color:#1559b5}
+.paper-box input{appearance:auto;position:static;opacity:1;width:18px;height:18px;margin:0;accent-color:#1559b5;flex:none}
+.paper-row,.paper-full{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#clock{font-variant-numeric:tabular-nums;font-weight:700;color:#08655d;background:#e1f7ee;border-radius:9px;padding:4px 12px}
+#prev,#retry{padding:12px;border:none;background:none;color:#1559b5;font:inherit;font-weight:700;cursor:pointer}
+#prev:disabled{color:#789;cursor:default}
+.paper-main #solutions{max-width:830px}
+#solutions details{border-bottom:1px solid #cbddec;padding-block:6px}
+#solutions summary{cursor:pointer;padding:14px 0;font-size:1.07rem}
+#solutions summary span{font-weight:700;color:#09685e;font-size:.93rem}
+#solutions summary strong{display:block;margin-top:5px}
+#solutions details[data-mark] summary span:after{content:" · " attr(data-mark);color:#97450d}
+#solutions details[data-mark=Correct] summary span:after{color:#09685e}
+#solutions ol{padding-left:30px}
+#solutions details p{margin:0 0 10px}
+.paper-full{background:#e8f6f2;border-radius:16px;padding:24px 32px;margin:38px 0}
+.paper-full .button{flex:none}
+.paper-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;margin-top:18px}
+.paper-links a{display:flex;flex-direction:column;background:#fff;padding:18px 22px;border-radius:14px;border:1px solid #cbddec;gap:2px;color:#113455;text-decoration:none}
+.paper-links a:hover,.paper-links a:focus-visible{border-color:#116d65;background:#f4fffb}
+.paper-links strong{color:#1354a1;font-size:1.125rem}
+.paper-links small{color:#09685e;font-weight:700;font-size:.92rem;margin-top:auto;padding-top:10px}
+@media(max-width:760px){.paper-grid{grid-template-columns:1fr;gap:18px;padding:12px 0 30px}.paper-info h1{margin:7px 0 10px}.paper-info p:not(.paper-cap){font-size:1rem}.paper-full{align-items:stretch;flex-direction:column;padding:18px}.paper-nav{padding:16px 0 8px}.paper-main:has(.paper-run:not([hidden])) .paper-info{display:none}}

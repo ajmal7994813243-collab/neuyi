@@ -8,24 +8,24 @@
   const choiceCookie = 'neuyi_analytics_choice';
   const courseIds = new Set(['acca', 'ca', 'ca-inter', 'ca-final', 'cma-india', 'cma-us', 'commerce', 'cs', 'ea']);
   const challengeCourses = new Set(['acca', 'cma-india', 'cma-us']);
-  const actionNames = new Set(['sample_answered', 'challenge_click', 'sign_up', 'mock_started', 'mock_submitted', 'checkout_started', 'purchase']);
+  const actionNames = new Set(['practice_started', 'practice_completed', 'practice_opened', 'signup_opened', 'sample_answered', 'challenge_click', 'sign_up', 'mock_started', 'mock_submitted', 'checkout_started', 'purchase']);
   const sentPurchases = new Set();
   const paperPlans = new Set(['paper-30-20261017-v2','paper-90-20261017-v2','paper-finance-90-20261017',
     'study-30','paper-30','paper-30-20261017','paper-90-20261017']);
   const sitePages = new Set(['/', '/about/', '/commerce/', '/learn/', '/acca-challenge/', '/cma-challenge/',
-    '/cma-foundation-mock-test/', '/cma-inter-mock-test/', '/cma-final-mock-test/', '/cma-us-challenge/']);
+    '/cma-foundation-mock-test/', '/cma-inter-mock-test/', '/cma-final-mock-test/', '/cma-us-challenge/', "/cma-inter-paper-8-cost-accounting/", "/cma-inter-paper-6-financial-accounting/", "/cma-inter-group-1/", "/acca-pm-mock-exam/", "/acca-fr-mock-exam/", "/cma-us-part-1-mock-test/", "/cma-us-part-2-mock-test/"]);
   const appPages = new Set(['/', '/login', '/signup', '/google-onboarding', '/plans', '/billing', '/acca-challenge',
     '/cma-challenge', '/cma-challenge/us', '/cma-challenge/study-plan', '/contact', '/about', '/terms', '/privacy',
     '/cookies', '/legal', '/refund-policy', '/delivery-policy']);
   const promptPages = new Set(['/', '/login', '/signup', '/plans', '/commerce/', '/learn/', '/acca-challenge/',
-    '/cma-challenge/', '/cma-foundation-mock-test/', '/cma-inter-mock-test/', '/cma-final-mock-test/', '/cma-us-challenge/']);
+    '/cma-challenge/', '/cma-foundation-mock-test/', '/cma-inter-mock-test/', '/cma-final-mock-test/', '/cma-us-challenge/', "/cma-inter-paper-8-cost-accounting/", "/cma-inter-paper-6-financial-accounting/", "/cma-inter-group-1/", "/acca-pm-mock-exam/", "/acca-fr-mock-exam/", "/cma-us-part-1-mock-test/", "/cma-us-part-2-mock-test/"]);
   const channels = new Map([
     ['instagram', ['organic_social', 'paid_social']], ['facebook', ['paid_social']],
     ['youtube', ['organic_video']], ['whatsapp', ['messaging']], ['telegram', ['messaging']],
     ['linkedin', ['organic_social']], ['campus', ['partnership']], ['neuyi', ['qa']],
   ]);
-  const campaigns = new Set(['dec26_acca_revision', 'dec26_cma_india_revision', 'cma_us_daily_mock', 'qa_ga4']);
-  const creatives = /^(?:bio|d(?:[1-9]|[12][0-9]|30)|pm_variance|cma_cost_sheet|challenge|partner|verification)$/;
+  const campaigns = new Set(['dec26_acca_revision', 'dec26_cma_india_revision', 'cma_us_daily_mock', 'dec26_cma_us_revision', 'qa_ga4']);
+  const creatives = /^(?:bio|d(?:0?[1-9]|[12][0-9]|30)(?:_(?:ml|en)(?:_india)?)?|pm_variance|cma_cost_sheet|challenge|partner|verification)$/;
   const advertisingDenied = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
   let configured = false;
   let lastPage = '';
@@ -59,9 +59,9 @@
       const destination = new URL(next, location.origin);
       if (destination.origin === location.origin) existing = destination.searchParams.get('src') || '';
     }
-    const match = /^(ig|meta|yt|wa|tg|li|campus)_(acca|cma|cma_us)_(bio|d(?:[1-9]|[12][0-9]|30)|pm_variance|cma_cost_sheet|challenge|partner)$/.exec(existing);
+    const match = /^(ig|meta|yt|wa|tg|li|campus)_(acca|cma|cma_us|us)_(bio|d(?:0?[1-9]|[12][0-9]|30)(?:_(?:ml|en)(?:_india)?)?|pm_variance|cma_cost_sheet|challenge|partner)$/.exec(existing);
     if (match) {
-      const names = { acca: 'dec26_acca_revision', cma: 'dec26_cma_india_revision', cma_us: 'cma_us_daily_mock' };
+      const names = { acca: 'dec26_acca_revision', cma: 'dec26_cma_india_revision', cma_us: 'cma_us_daily_mock', us: 'dec26_cma_us_revision' };
       const origins = { ig: ['instagram', 'organic_social'], meta: ['instagram', 'paid_social'],
         yt: ['youtube', 'organic_video'], wa: ['whatsapp', 'messaging'], tg: ['telegram', 'messaging'],
         li: ['linkedin', 'organic_social'], campus: ['campus', 'partnership'] };
@@ -146,7 +146,7 @@
     if (!path || !isAllowed() || !actionNames.has(action) || !courseIds.has(details.course)) return;
     if (action === 'challenge_click' && !challengeCourses.has(details.course)) return;
     pageView();
-    const safe = { ...pageFields(path), course: details.course, send_to: tag };
+    const safe = { ...pageFields(path), ...knownCampaign(), course: details.course, send_to: tag };
     if (action === 'sign_up' && ['email', 'mobile', 'google'].includes(details.method)) safe.method = details.method;
     if (['mock_started', 'mock_submitted'].includes(action) && ['daily_challenge', 'practice', 'timed'].includes(details.mock_access))
       safe.mock_access = details.mock_access;

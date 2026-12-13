@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path('public').resolve()
 ORIGIN = 'https://neuyi.in'
-ROUTES = ['/', '/commerce/', '/about/', '/learn/', '/learn/acca-exam-practice/', '/learn/commerce-accounting-basics/', '/learn/ca-exam-practice/', '/learn/cma-exam-practice/', '/learn/ea-exam-practice/', '/learn/cs-cseet-preparation/', '/learn/acca-pm-throughput-accounting/', '/learn/acca-pm-section-c-20-mark-question/', '/learn/cma-inter-cost-sheet/', "/acca-challenge/", "/cma-challenge/", "/cma-foundation-mock-test/", "/cma-inter-mock-test/", "/cma-final-mock-test/", "/cma-us-challenge/"]
+ROUTES = ['/', '/commerce/', '/about/', '/learn/', '/learn/acca-exam-practice/', '/learn/commerce-accounting-basics/', '/learn/ca-exam-practice/', '/learn/cma-exam-practice/', '/learn/ea-exam-practice/', '/learn/cs-cseet-preparation/', '/learn/acca-pm-throughput-accounting/', '/learn/acca-pm-section-c-20-mark-question/', '/learn/cma-inter-cost-sheet/', "/acca-challenge/", "/cma-challenge/", "/cma-foundation-mock-test/", "/cma-inter-mock-test/", "/cma-final-mock-test/", "/cma-us-challenge/", "/cma-inter-paper-8-cost-accounting/", "/cma-inter-paper-6-financial-accounting/", "/cma-inter-group-1/", "/acca-pm-mock-exam/", "/acca-fr-mock-exam/", "/cma-us-part-1-mock-test/", "/cma-us-part-2-mock-test/"]
 
 
 class Page(HTMLParser):
@@ -129,7 +129,7 @@ for name in ('Content-Security-Policy:', 'Strict-Transport-Security:', 'X-Conten
 assert "'unsafe-inline'" not in headers and "'unsafe-eval'" not in headers
 assert not list(ROOT.rglob('*.map')) and not list(ROOT.rglob('.env*'))
 assert 'https://commerce.neuyi.in/login' in texts['/']
-challenge_routes = [route for route in ROUTES if 'challenge' in route or 'mock-test' in route]
+challenge_routes = [route for route in ROUTES if 'challenge' in route or route in ('/cma-inter-mock-test/', '/cma-final-mock-test/', '/cma-foundation-mock-test/')]
 assert len(challenge_routes) == 6
 for route in ['/', *challenge_routes]:
     page = pages[route]

@@ -1,0 +1,74 @@
+(() => {
+  const box = document.querySelector('.paper-box');
+  const review = document.querySelector('#solutions');
+  const questions = Array.from(review.querySelectorAll('details'), el => ({
+    el, prompt:el.querySelector('strong').textContent, options:Array.from(el.querySelectorAll('li'), o => o.textContent),
+    right:Number(el.dataset.right)
+  }));
+  const $ = q => box.querySelector(q);
+  const run = $('.paper-run'), result = $('#score'), start = $('#begin');
+  const track = action => window.neuyiAnalytics?.track(action, { course:document.body.dataset.challengeTrack });
+  let index, answers, deadline, interval;
+  const display = () => {
+    const q = questions[index];
+    $('#counter').textContent = 'Question ' + (index+1) + ' of ' + questions.length;
+    $('progress').value = index+1;
+    $('legend').textContent = q.prompt;
+    $('.options').replaceChildren(...q.options.map((text,i) => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'response';
+      input.checked = answers[index]===i;
+      input.onchange = () => { if(Date.now()>=deadline) return finish(true); answers[index]=i; };
+      label.append(input, text);
+      return label;
+    }));
+    $('#prev').disabled = index === 0;
+    $('#next').textContent = index+1 === questions.length ? 'See results' : 'Next';
+    $('legend').focus();
+  };
+  function finish(expired) {
+    if (run.hidden) return;
+    clearInterval(interval);
+    run.hidden = true;
+    let count=0;
+    questions.forEach((q,i) => {
+      const correct=answers[i]===q.right;
+      if(correct) count++;
+      q.el.dataset.mark = correct ? 'Correct' : answers[i] == null ? 'Skipped' : 'Review';
+      q.el.querySelector('.your-answer').textContent = answers[i] == null ? 'No answer selected' : 'Your answer · '+q.options[answers[i]];
+      q.el.open = !correct;
+    });
+    result.hidden = review.hidden = false;
+    $('#score h2').textContent = count + ' / ' + questions.length + ' correct';
+    $('#score [role=status]').textContent = (expired ? 'Time is up. ' : '') + (count===questions.length ? 'Full marks. Try a full mock next.' : 'Review the questions below, then try again.');
+    result.focus();
+    track('practice_completed');
+  }
+  function tick() {
+    const left=Math.ceil((deadline-Date.now())/1000);
+    if(left<=0) return finish(true);
+    $('#clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  }
+  function begin() {
+    index=0;
+    answers=[];
+    deadline=Date.now()+Number(box.dataset.minutes)*60000;
+    $('.paper-intro').hidden=review.hidden=result.hidden=true;
+    run.hidden=false;
+    tick();
+    interval=setInterval(tick,500);
+    display();
+    track('practice_started');
+  }
+  $('#prev').onclick=()=>{if(Date.now()>=deadline) return finish(true); if(index>0){index--;display();}};
+  $('#next').onclick=()=>{
+    if(Date.now()>=deadline) return finish(true);
+    if(index===questions.length-1) return finish(false);
+    index++;
+    display();
+  };
+  start.onclick=$('#retry').onclick=begin;
+  start.hidden=false;
+})();

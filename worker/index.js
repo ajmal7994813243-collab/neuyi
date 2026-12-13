@@ -4,7 +4,7 @@ const OLD_HOSTS = new Set([
   'neuyi.ajmal7994813243.chatgpt.site',
   'neuyi-commerce-science.ajmal7994813243.chatgpt.site',
 ]);
-const PAGES = new Set(["/", "/commerce/", "/about/", "/learn/", "/learn/acca-exam-practice/", "/learn/commerce-accounting-basics/", "/learn/ca-exam-practice/", "/learn/cma-exam-practice/", "/learn/ea-exam-practice/", "/learn/cs-cseet-preparation/", "/learn/acca-pm-throughput-accounting/", "/learn/acca-pm-section-c-20-mark-question/", "/learn/cma-inter-cost-sheet/", "/acca-challenge/", "/cma-challenge/", "/cma-foundation-mock-test/", "/cma-inter-mock-test/", "/cma-final-mock-test/", "/cma-us-challenge/"]);
+const PAGES = new Set(["/", "/commerce/", "/about/", "/learn/", "/learn/acca-exam-practice/", "/learn/commerce-accounting-basics/", "/learn/ca-exam-practice/", "/learn/cma-exam-practice/", "/learn/ea-exam-practice/", "/learn/cs-cseet-preparation/", "/learn/acca-pm-throughput-accounting/", "/learn/acca-pm-section-c-20-mark-question/", "/learn/cma-inter-cost-sheet/", "/acca-challenge/", "/cma-challenge/", "/cma-foundation-mock-test/", "/cma-inter-mock-test/", "/cma-final-mock-test/", "/cma-us-challenge/", "/cma-inter-paper-8-cost-accounting/", "/cma-inter-paper-6-financial-accounting/", "/cma-inter-group-1/", "/acca-pm-mock-exam/", "/acca-fr-mock-exam/", "/cma-us-part-1-mock-test/", "/cma-us-part-2-mock-test/"]);
 const MOVED_PAGES = new Map([
   ['/plans/', 'https://commerce.neuyi.in/plans'],
   ['/science/', 'https://science.neuyi.in/'],
@@ -65,7 +65,8 @@ export default {
         return redirect(destination.href);
       }
       if (OLD_HOSTS.has(url.hostname) || url.protocol === 'http:' || normalized !== path) {
-        return redirect(CANONICAL_ORIGIN + normalized + url.search);
+        const target = url.hostname === 'neuyi-commerce-home.ajmal-hussai-2659.chatgpt.site' ? 'https://' + url.hostname : CANONICAL_ORIGIN;
+        return redirect(target + normalized + url.search);
       }
       path = normalized;
     }

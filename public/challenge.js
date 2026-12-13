@@ -2,7 +2,33 @@
   'use strict';
   const params = new URLSearchParams(location.search);
   const label = (params.get('src') || '').toLowerCase();
-  const source = /^[a-z0-9][a-z0-9_-]{0,39}$/.test(label) ? label : 'direct';
+  // Only propagate known campaign fields. Never forward arbitrary landing parameters.
+  const campaign = new URLSearchParams();
+  const courses = new Map([['dec26_acca_revision','acca'],['dec26_cma_india_revision','cma'],
+    ['dec26_cma_us_revision','us'],['cma_us_daily_mock','cma_us']]);
+  const tag = params.get('utm_campaign');
+  const medium = params.get('utm_medium');
+  const creative = params.get('utm_content') || '';
+  let inferred = 'direct';
+  if (params.get('utm_source') === 'instagram' && ['organic_social','paid_social'].includes(medium) && courses.has(tag)) {
+    campaign.set('utm_source','instagram');
+    campaign.set('utm_medium',medium);
+    campaign.set('utm_campaign',tag);
+    if (/^(?:bio|d(?:0?[1-9]|[12][0-9]|30)(?:_(?:ml|en)(?:_india)?)?|pm_variance|cma_cost_sheet|challenge)$/.test(creative))
+      campaign.set('utm_content',creative);
+    inferred = [medium==='paid_social'?'meta':'ig', courses.get(tag), campaign.get('utm_content') || 'challenge'].join('_');
+  }
+  const source = /^(?:ig|meta|yt|wa|tg|li|campus|qa)[_-][a-z0-9_-]{1,33}$|^score_card$/.test(label) ? label : inferred;
+  if (source !== 'direct') {
+    for (const a of document.querySelectorAll('a[href]')) {
+      const dest = new URL(a.href,location.href);
+      if (dest.origin !== location.origin && !(dest.origin === 'https://commerce.neuyi.in' && ['/signup','/login'].includes(dest.pathname))) continue;
+      if (dest.origin === location.origin && (dest.pathname === location.pathname && dest.hash || !dest.pathname.endsWith('/'))) continue;
+      dest.searchParams.set('src', source);
+      campaign.forEach((value,key)=>dest.searchParams.set(key,value));
+      a.href=dest.href;
+    }
+  }
   const track = document.body.dataset.challengeTrack;
   const path = location.pathname;
   const sampleCourse = track || (path === '/' || path.startsWith('/learn/acca-') ? 'acca'
@@ -45,17 +71,21 @@
       const challenge = new URL(next, url.origin);
       if (source !== 'direct') challenge.searchParams.set('src', source);
       url.searchParams.set('next', challenge.pathname + challenge.search);
-      if (visit) url.searchParams.set('visit', visit);
+      if (visit && location.origin === 'https://neuyi.in') url.searchParams.set('visit', visit);
     } else if (source !== 'direct') {
       url.searchParams.set('src', source);
     }
     link.href = url.href;
     const target = next || url.pathname;
-    const clickedCourse = track || url.searchParams.get('course') || (
-      target.includes('cma-challenge/us') || target.includes('cma-us-challenge') ? 'cma-us'
-      : target.includes('cma-') ? 'cma-india' : target.includes('acca-') ? 'acca' : undefined);
+    const clickedCourse = url.searchParams.get('course') || (
+      target.includes('cma-challenge/us') || target.includes('cma-us-') ? 'cma-us'
+      : target.includes('cma-') ? 'cma-india' : target.includes('acca-') ? 'acca' : track);
     link.addEventListener('click', () => {
-      if (clickedCourse) window.neuyiAnalytics?.track('challenge_click', { course: clickedCourse });
+      if (!clickedCourse) return;
+      const action = url.origin === location.origin && /paper-[68]|group-1|part-[12]|-mock-exam/.test(url.pathname)
+        ? 'practice_opened' : 'challenge_click';
+      window.neuyiAnalytics?.track(action, { course: clickedCourse });
+      if (url.pathname === '/signup') window.neuyiAnalytics?.track('signup_opened', {course:clickedCourse});
     });
 
   });

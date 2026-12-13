@@ -119,3 +119,35 @@ const denied = fixture('https://commerce.neuyi.in/billing',landing.cookieJar);
 denied.window.neuyiAnalytics.track('purchase',purchase);
 assert.equal(denied.payload().filter(event=>event[1]==='purchase').length,0);
 console.log('Analytics tests passed for opt-in, denial and revocation, cross-site choices, tagged links, redacted URLs, private routes and inactive setup.');
+
+const linksTest = readFileSync('public/challenge.js','utf8');
+for(const [slug,src,course,content] of [
+  ['cma-us-part-2-mock-test','ig_us_d09_en','cma-us','d09_en'],
+  ['acca-pm-mock-exam','ig_acca_d08_ml','acca','d08_ml'],
+  ['cma-inter-paper-8-cost-accounting','ig_cma_d21_ml','cma-india','d21_ml']
+]){
+  const location = new URL('https://neuyi.in/'+slug+'/?src='+src+'&email=private');
+  const signup = {href:'https://commerce.neuyi.in/signup?course='+course+'&next=%2F'+(course==='acca'?'acca-challenge':'cma-challenge'),addEventListener(){}};
+  const local={href:'https://neuyi.in/learn/'};
+  const document = {body:{dataset:{challengeTrack:course}},querySelector(){return null},
+    querySelectorAll(s){return s==='a[href]'?[signup,local]:s==='[data-challenge-link]'?[signup]:[]}};
+  runInNewContext(linksTest,{document,URLSearchParams,URL,location,crypto:{randomUUID:()=> 'test-visit'},fetch:async()=>({})});
+  const end = new URL(signup.href);
+  assert.equal(end.searchParams.get('visit'),'test-visit');
+  assert.equal(end.searchParams.get('src'),src);
+  assert.equal(new URL(end.searchParams.get('next'),end.origin).searchParams.get('src'),src);
+  assert.equal(new URL(local.href).searchParams.get('src'),src);
+  assert(!signup.href.includes('private'));
+  const practice = fixture(location.href);
+  practice.call('Allow analytics');
+  practice.window.neuyiAnalytics.track('practice_started',{course});
+  const signupView = fixture(signup.href,practice.cookieJar);
+  signupView.window.neuyiAnalytics.track('sign_up',{course,method:'email'});
+  for(const [site,name] of [[practice,'practice_started'],[signupView,'sign_up']]){
+    let props=site.payload().find(e=>e[1]===name)[2];
+    assert.equal(props.campaign_source,'instagram');
+    assert.equal(props.campaign_content,content);
+    assert(!JSON.stringify(props).includes('test-visit'));
+  }
+}
+console.log('Instagram attribution tests passed across three courses and simulated signup.');
