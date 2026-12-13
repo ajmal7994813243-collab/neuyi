@@ -1,0 +1,8 @@
+#ratio-calculator{margin:1.7rem 0;padding:clamp(1rem,4vw,2rem);background:#edf7fa;border-radius:1rem;color:#112f50;border:1px solid #c6dfe4}
+#ratio-calculator h2{margin:0 0 .75rem}
+#ratio-calculator .numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+#ratio-calculator label{display:flex;flex-direction:column;justify-content:space-between;gap:.45rem;font-size:1rem;font-weight:650;line-height:1.5}
+#ratio-calculator input{box-sizing:border-box;width:100%;font:inherit;background:white;color:#123751;border:1px solid #82a5b5;border-radius:.55rem;padding:.75rem}
+#ratio-calculator output{display:block;background:#075c55;color:white;font-size:1.15rem;line-height:1.6;font-weight:600;padding:1rem;border-radius:.65rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#ratio-calculator button{font:inherit;font-size:1rem;padding:.75rem 0 0;color:#104f97;background:none;border:none;text-decoration:underline;cursor:pointer}
+@media(max-width:550px){#ratio-calculator .numbers{grid-template-columns:1fr}}

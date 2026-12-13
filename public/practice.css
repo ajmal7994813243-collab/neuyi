@@ -66,3 +66,18 @@
 .paper-box,.paper-info{min-width:0}
 #practice-papers .paper-section{padding-block:25px}
 @media(max-width:720px){.topic-set article,#finder{grid-template-columns:minmax(0,1fr);gap:12px}.finder-top{padding-block:16px}.topics a{padding:10px}.topic-set{padding-block:10px}}
+.revision{scroll-margin-top:6rem}
+.revision p,.revision li{max-width:75ch;line-height:1.65;font-size:1.05rem}
+.revision p+p{margin-top:.8rem}
+.revision ol{padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2rem;margin-top:1.4rem;list-style:none}
+.revision li{border-top:2px solid #89c4bc;padding-top:.9rem}
+.revision li strong{display:block;color:#08665d;font-size:1.1rem;margin-bottom:.4rem}
+.revision a,.launch-access a[href="#revision-plan"],#score .review-list a{color:#10519b;text-decoration:underline;text-underline-offset:3px}
+#score .review-list{display:flex;gap:.2rem .8rem;flex-wrap:wrap;max-height:10.5rem;overflow:auto;margin-top:.7rem}
+#score .review-list a{font-size:1rem;line-height:1.5;padding:.4rem 0}
+.paper-box,#solutions details,#solutions{scroll-margin-top:6rem}
+#solutions .your-answer{color:#405d76;font-weight:600}
+.paper-run legend:focus,#score:focus{outline:0}
+.paper-run:focus-within,.paper-box:has(#score:focus){outline:2px solid #13746a;outline-offset:5px}
+@media(max-width:700px){.revision ol{grid-template-columns:1fr}.paper-row{flex-wrap:wrap}}
+@media print{body:has(#revision-plan:target) :is(header,footer,main>*:not(#revision-plan),.neuyi-analytics-panel){display:none!important}#revision-plan ol{display:block}#revision-plan li{break-inside:avoid;margin-top:1rem}}

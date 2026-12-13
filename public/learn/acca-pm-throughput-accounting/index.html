@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#21243c">
-  <title>Throughput Accounting Ratio Formula and Example | ACCA PM | NEUYI</title><meta name="description" content="Calculate the throughput accounting ratio step by step. Compare two products per bottleneck hour and check your answer with free ACCA PM practice MCQs.">
+  <title>Throughput Accounting Ratio Calculator and Formula | ACCA PM</title><meta name="description" content="Use a free ACCA PM throughput accounting ratio calculator. Compare bottleneck hours, rank products and check your workings with two solved examples.">
   <meta name="robots" content="index, follow"><link rel="canonical" href="https://neuyi.in/learn/acca-pm-throughput-accounting/">
-  <meta property="og:type" content="article"><meta property="og:title" content="Throughput Accounting Ratio Formula and Example | ACCA PM | NEUYI"><meta property="og:description" content="Calculate the throughput accounting ratio step by step. Compare two products per bottleneck hour and check your answer with free ACCA PM practice MCQs."><meta property="og:url" content="https://neuyi.in/learn/acca-pm-throughput-accounting/"><meta property="og:image" content="https://neuyi.in/brand/mock-challenge-share.png">
+  <meta property="og:type" content="article"><meta property="og:title" content="Throughput Accounting Ratio Calculator and Formula | ACCA PM"><meta property="og:description" content="Use a free ACCA PM throughput accounting ratio calculator. Compare bottleneck hours, rank products and check your workings with two solved examples."><meta property="og:url" content="https://neuyi.in/learn/acca-pm-throughput-accounting/"><meta property="og:image" content="https://neuyi.in/brand/mock-challenge-share.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css?v=d29267f3a274" integrity="sha384-SQM05vdNG2nT9K+Zn6qwxZipzrwHWchZkrstZf9qx6Mvs3KWdrYcXGCC64O94bGp" crossorigin="anonymous"><link rel="stylesheet" href="/challenge.css?v=95c9176cf8ad" integrity="sha384-l4xaarYSVECaAKqgW+QG+3BYj614PVDs6AX7sHErM39YOnB6dbe2VuQPnz1uZTaW" crossorigin="anonymous">
   <script type="application/ld+json">{
@@ -14,11 +14,11 @@
       "@type": "Article",
       "@id": "https://neuyi.in/learn/acca-pm-throughput-accounting/#page",
       "url": "https://neuyi.in/learn/acca-pm-throughput-accounting/",
-      "headline": "ACCA PM throughput accounting worked example",
-      "description": "Calculate the throughput accounting ratio step by step. Compare two products per bottleneck hour and check your answer with free ACCA PM practice MCQs.",
+      "headline": "Throughput accounting ratio with a worked ACCA PM example",
+      "description": "Use a free ACCA PM throughput accounting ratio calculator. Compare bottleneck hours, rank products and check your workings with two solved examples.",
       "inLanguage": "en-IN",
       "datePublished": "2026-11-15",
-      "dateModified": "2026-11-15",
+      "dateModified": "2026-12-13",
       "author": {
         "@type": "Organization",
         "name": "NEUYI",
@@ -30,7 +30,7 @@
     }
   ]
 }</script>
-<link rel="stylesheet" href="/practice.css?v=d0748c1d46b5" integrity="sha384-v0P0bzZY5j6WGYJvluicS42XUNibOXMQ12dMd/NWOzne4guaiwW3cb5GUtsLN3ox" crossorigin="anonymous"></head>
+<link rel="stylesheet" href="/practice.css?v=c5fcd76d6231" integrity="sha384-Oe6Yb7FDQ6oFF26Hc4nR5myLpuqHxIk64Va+N4WFiPJM+C1XrORvZBi+6+aCjW8D" crossorigin="anonymous"><link rel="stylesheet" href="/throughput.css?v=3ad4cb4c4bce" integrity="sha384-TWEQtu1WXFT8RCkIEAPg3sOq01Lazyy2KoeBM5mMJljlLqLVx/owhvxluQggWMZH" crossorigin="anonymous"><script src="/throughput.js?v=da2a21cd86c5" defer integrity="sha384-D5FxMo7LLANEQ7oJKb4N6cHayqnfMPFyMtYYLApTXKCkalw2MMQUBgZWIolQrTkB" crossorigin="anonymous"></script></head>
 <body class="challenge-site">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header neuyi-site-header"><div class="header-inner">
@@ -45,7 +45,7 @@
     <h1>Throughput accounting ratio with a worked ACCA PM example</h1><p>Build the production plan for two products that share a bottleneck. Then check how the throughput accounting ratio changes the decision.</p>
   </div></section>
   <div class="section-wrap"><article class="guide-content">
-    <p class="guide-meta">NEUYI · Published <time datetime="2026-11-15">15 November 2026</time></p>
+    <p class="guide-meta">NEUYI · Published <time datetime="2026-11-15">15 November 2026</time> · Updated <time datetime="2026-12-13">13 December 2026</time></p>
 <section class="launch-preview guide-question" aria-labelledby="sample-question">
     <div class="launch-quiz launch-quiz--with-next" data-quiz data-answer="£100" data-explanation="(£120 − £45) ÷ 0.75 = £100 per bottleneck hour. £75 is the throughput per unit.">
       <h2 id="sample-question">Try one question</h2>
@@ -58,7 +58,14 @@
   </section>
 
 
-  <h2>Calculate throughput per bottleneck hour</h2>
+  <section id="ratio-calculator" hidden aria-labelledby="calc-name"><h2 id="calc-name">Throughput accounting ratio calculator</h2>
+<p>Start with Swift from the example below. Change the bottleneck time from 30 to 60 minutes and check what happens to the ratio.</p>
+<div class="numbers"><label>Selling price per unit (£)<input type="number" inputmode="decimal" value="75" min="0" max="10000000" step="any" required></label>
+<label>Direct material per unit (£)<input type="number" inputmode="decimal" value="25" min="0" max="10000000" step="any" required></label>
+<label>Bottleneck minutes per unit<input type="number" inputmode="decimal" value="30" min="0.01" max="1000000" step="any" required></label>
+<label>Factory cost per hour (£)<input type="number" inputmode="decimal" value="40" min="0.01" max="10000000" step="any" required></label></div>
+<output aria-live="polite"></output><button type="button">Reset Swift example</button></section>
+<h2>Calculate throughput per bottleneck hour</h2>
   <p>A manufacturer has 190 machine hours this week. The machine is the bottleneck. Assume units made are sold, the sales limits are 140 Swift and 100 Forge, and total factory operating costs are £7,600 for the week.</p>
   <div class="working-table" tabindex="0" aria-label="Throughput accounting calculations">
     <table><caption>Product data and throughput calculations</caption><thead><tr><th scope="col">Item</th><th scope="col">Swift</th><th scope="col">Forge</th></tr></thead><tbody>
@@ -83,7 +90,10 @@
 
 
     <p><a href="/learn/acca-exam-practice/">ACCA exam practice guide</a> · <a href="https://www.accaglobal.com/gb/en/student/exam-support-resources/fundamentals-exams-study-resources/f5/syllabus-study-guide.html">ACCA PM syllabus and study guide</a></p>
-  <p><a href="/acca-pm-mock-exam/" data-challenge-link>Try five free ACCA PM questions with worked answers</a></p><h2>How can I improve the throughput accounting ratio?</h2><p>Start with the constraint. Forge earns £60 per unit in 1.5 bottleneck hours. If a setup change cuts that time to 1.2 hours and the factory cost per bottleneck hour stays at £40, throughput rises from £40 to £50 per hour. The ratio becomes 1.25. Check demand and the cost of the change before deciding to switch.</p><a class="question-index" href="/free-mcq-practice/">Browse practice questions by subject</a></article></div>
+  <p><a href="/acca-pm-mock-exam/" data-challenge-link>Try five free ACCA PM questions with worked answers</a></p><h2>How can I improve the throughput accounting ratio?</h2><p>Start with the constraint. Forge earns £60 per unit in 1.5 bottleneck hours. If a setup change cuts that time to 1.2 hours and the factory cost per bottleneck hour stays at £40, throughput rises from £40 to £50 per hour. The ratio becomes 1.25. Check demand and the cost of the change before deciding to switch.</p><h2>Check your method with a second example</h2><p>Nova sells for £96, uses £36 of material and takes 24 minutes on the bottleneck. Orbit sells for £105, uses £35 of material and takes 35 minutes. Factory cost is £60 per bottleneck hour. Both products have buyers waiting. Which gets the next hour?</p>
+<details><summary>See the rankings and the two common mistakes</summary><p><strong>Nova goes first.</strong> Nova earns £60 × 60/24 = £150 per hour, giving a ratio of 2.50. Orbit earns £70 × 60/35 = £120 per hour, giving a ratio of 2.00.</p>
+<p>Ranking by unit throughput alone puts Orbit first and loses £30 per fully used hour. Treating 24 minutes as 0.24 hours also changes the result. Divide minutes by 60 to get 0.4 hours.</p></details>
+<p><a href="/learn/acca-pm-section-c-20-mark-question/">Write a full Section C answer</a> · <a href="/acca-pm-mock-exam/">Practise ACCA PM under a timer</a></p><a class="question-index" href="/free-mcq-practice/">Browse practice questions by subject</a></article></div>
 </main>
 <footer class="neuyi-site-footer"><div class="section-wrap"><p>© 2026 NEUYI · Independent commerce learning</p><nav aria-label="Footer navigation"><a href="https://commerce.neuyi.in/">Commerce app</a><a href="/commerce/">Course overview</a><a href="/about/">About NEUYI</a><a href="https://commerce.neuyi.in/contact">Contact &amp; support</a><a href="https://wa.me/917994813243" target="_blank" rel="noopener noreferrer">WhatsApp support</a><a href="https://commerce.neuyi.in/privacy">Privacy</a><a href="https://commerce.neuyi.in/terms">Terms</a></nav></div></footer><script src="/script.js?v=48fe2ce3c461" defer integrity="sha384-7HN5E0bRW6Rq1SecoWghwpk3TRyIhmajgH6x/V33f4SReWZLopRCA4wr0GYbKmAt" crossorigin="anonymous"></script><script defer src="/challenge.js?v=04bb4f388680" integrity="sha384-CjUP92odpUJzob4pEV8tr13XCEK6DeCeyI/GgHUifd34Q57PHsRI6aSVtONqFnsT" crossorigin="anonymous"></script>
 </body></html>
